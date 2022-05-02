@@ -1,0 +1,12 @@
+  ---L:1048/R:jxsdir/F:ggm02.f
+Error: There is no cross-section table(s) in xsdir.
+    3006.30h
+  ---L:1062/R:jxsdir/F:ggm02.f
+    3007.30h
+  ---L:1062/R:jxsdir/F:ggm02.f
+
+-------------------------------------------------------------------------------
+ job termination date : 2022/04/28
+                 time :   13:42:00
+
+ END 
