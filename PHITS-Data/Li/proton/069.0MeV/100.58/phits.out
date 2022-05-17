@@ -35,8 +35,8 @@
      |  Different Projectile and Target combinations.                |
      |_______________________________________________________________|
 
-                        Starting Date = 2022-05-14
-                        Starting Time = 10h 05m 01
+                        Starting Date = 2022-05-16
+                        Starting Time = 21h 19m 31
 
 >>> Input Echo >>>=============================================================
 
@@ -46,8 +46,8 @@ Different Projectile and Target combinations.
 
 [ Parameters ]
  icntl    =           0     # (D=0) 3:ECH 5:NOR 6:SRC 7,8:GSH 11:DSH 12:DUMP
- maxcas   =   100000000     # (D=10) number of particles per one batch
- maxbch   =          50     # (D=10) number of batches
+ maxcas   =    50000000     # (D=10) number of particles per one batch
+ maxbch   =         100     # (D=10) number of batches
  emin(1)  = 1.000000000E-02 # (D=1.0e-3) cut-off energy of proton (MeV)
  emin(2)  = 1.000000000E-02 # (D=1.0e-11) cut-off energy of neutron (MeV)
  emin(12) =  1.00000000     # (D=1.e+9) cut-off energy of electron (MeV)
@@ -2478,3 +2478,8 @@ MAT[ 1 ]
      cross sections     5893680
      total              5893680     =    23574720 bytes
      available (mdas) 160000000
+
+-------------------------------------------------------------------------------
+bat[       1] ncas =       50000000.
+ bitrseed = 0100001010011000001011101100011110011000110110100110010000000000
+          cpu time =  12 m. 34.48 s.

@@ -313,20 +313,20 @@ if __name__ == "__main__":
                         # Fifth level: Detector angle is identified over the detector's number
                         FileIndex = getInd(Detectors,exp0) # extracts all positions at which the 'det*' scheme fits
                         Detectors = [Detectors[i] for i in FileIndex]
-                        # for dec in Detectors:              
-                        #     # extract the detector number
-                        #     decno = int(dec.split('-')[1].split('.')[0])
-                        #     AngleValue, AngleError = look_up_angle(detectornumber=int(decno))
-                        #     # extract neutron yield data
-                        #     Test = read_phits_file_ringdetector(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll+'/'+dec)
-                        #     Params1 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
-                        #     Params2 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
-                        #     for i in range(400):
-                        #         Params1['bin_'+str(i)] = Test['neutron'].values[i]
-                        #         Params2['bin_'+str(i)] = Test['r.err'].values[i]
-                        #     # Save to dataframe
-                        #     df_data.loc[len(df_data.index)] = Params1
-                        #     df_sigma.loc[len(df_sigma.index)] = Params2
+                        for dec in Detectors:              
+                            # extract the detector number
+                            decno = int(dec.split('-')[1].split('.')[0])
+                            AngleValue, AngleError = look_up_angle(detectornumber=int(decno))
+                            # extract neutron yield data
+                            Test = read_phits_file_ringdetector(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll+'/'+dec)
+                            Params1 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                            Params2 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                            for i in range(400):
+                                Params1['bin_'+str(i)] = Test['neutron'].values[i]
+                                Params2['bin_'+str(i)] = Test['r.err'].values[i]
+                            # Save to dataframe
+                            df_data.loc[len(df_data.index)] = Params1
+                            df_sigma.loc[len(df_sigma.index)] = Params2
                             
                         # List of the data
                         SuccessList.append((ele, proj, en, ll))
