@@ -1,0 +1,733 @@
+$OMP = 0
+file = Debug_testing_yield.inp
+[ Title ]
+Neutron double differential thick target yield calculation.
+Different Projectile and Target combinations.
+
+[ Parameters ]
+icntl = 0
+	$ Main control parameter.
+	$ O:normal, 7: 2D-geometry plot, 11: 3D-geometry plot.
+	$ It requires [t-gshow] section for icntl=7, and [t-3dshow] section for icntl=11
+
+file(1)  = E:\User\BS\phits        # (D=c:/phits) PHITS install folder name
+
+file(6)  = phits.out $ General output file name
+$file(7)  = E:\User\BS\phits\data\xsdir.jnd      $ Cross section data file name
+
+maxcas   = 1000 $ Number of calculation in each batch
+maxbch   = 50 $ Number of batch
+
+emin(1)  = 1.e-2 $ Energy cutoff for proton (MeV) (D=1.0)
+emin(2)  = 1.e-2 $ neutron (MeV) (D=1.O)
+emin(12) = 1.0   $ electron (MeV) (D=1.d9)
+emin(13) = 1.0   $ positron (MeV) (D=1.d9)
+emin(14) = 1.0   $ photon (MeV) (D=1.d9)
+emin(15) = 1.0   $ deuteron (MeVh) (D=1.d9)
+emin(16) = 1.0   $ triton (MeVh) (D=1.d9)
+emin(17) = 1.0   $ 3He (MeVh) (D=1.d9)
+emin(18) = 1.0   $ Alpha (MeVh) (D=1.d9)
+emin(19) = 1.0   $ Heavy Ion (MeVh) (D=1.d9)
+
+$dmax(1)  = 150.  $ Maximum E (MeV) of cross section use for p (D=emin(1))
+$dmax(2)  = 150.  $ Maximum E (MeV) of cross section use for n (D=emin(2))
+$dmax(15)  = 150.  $ Maximum E (MeV) of cross section use for d (D=emin(2))
+
+itall    = 1.    $ Output results after each batch
+itstep   = 1         $ 1 : Tally output after each batch
+icrhi    = 2         $ Total reac. XS for HI; (D=1) 0: Shen, 1: NASA, 2: KUROTAMA
+icrdm    = 1         $ (D=0) 0: as icrhi, Calculation for deuteron induced reactions
+idwba    = 1         $ (D=0) Distorted Wave Born Approximation, 0: not used, 1: used
+$muint   = 1         $ (D=0) 0: no, 1: muon interaction
+negs     = 1         $ (D=0) =1 EGS photon and electron
+ipreeq   = 1
+irqmd    = 1         $ (D=0) 0: use JQMD, 1: use JQMD-2.0
+igamma   = 2         $ (D=2) 0:No, 1:Old, 2:EBITEM, 3:EBITEM+Isomer
+ipnint   = 1         $ (D=0) photonuclear GDR, 1:analog, -1:implici
+nspred   = 2         $ Coulomb diffusion on
+nedisp   = 1	     $ (D=0) Energy straggling option
+inclg    = 1         $ (D=1) 0:no, 1:INCL for p,n,pi,d,t,3He,alpha, 2:p,n,pi only
+nucdata  = 1	     $ (D=1) automatic setting of emin(2) and dmax(2)
+ierrout  =	      1
+imevperu =	      1
+iprofr	 =	      0
+kmout    =           1     # (D=0) 1: MAT and DATA echo from MCNP part
+jmout    =           1     # (D=0) Density echo, 0:input, 1:number density
+$ istdev =          -1	    # (D=0) Rerun caclulation from last random seed
+
+[ Source]
+s-type   = 1         $ Source type. 1: cylinder source
+$infl: {particle.tmp}        # incident particle is written in particle.inp file
+proj = proton
+$infl: {energy.tmp}          # incident energy is written in energy.inp file$
+e0 = 25.
+r0       = 0.5       $ Radius of the cylinder (cm)
+z0       = -9.0      $ Position z of one cylinder surface (cm)
+z1       = -9.0      $ Position z of anohter cylinder surface (cm)
+dir      = 1.0      $ Direction of the beam (cos(thetaz))
+
+[ Material ]
+$infl:{converter.tmp}
+mat[1] Be.30h   1.0 $ Beryllium D = 1.848 g/cm3
+set:C1[1.848]
+$mat[1] Ta 1         $ Tantal Target
+$mat[1] V 1          $ Vanadium Target
+$mat[1] Li.32h 1     $ Lithium Target
+$mat[2] N -79/100 O -21/100 $ Air, density = 0.00125 (g/cm3)
+$mat[3] N -79/100 O -21/100 $ Air, density = 0.00125 (g/cm3)
+$14N.24c 4.680E-05
+$16O.24c 7.943E-06
+
+[ Surface ]
+$1 rpp -5.0 5.0 -5.0 5.0 -0.2 0.2 $target
+$ Conv Be:
+1 RCC 0.00 0.00 -2.05 0.00 0.00 5.10 1.50
+$ Conv Li:
+$infl: {geometry.tmp}
+$1 RCC 0.00 0.00 -5.5 0.00 0.00 11.00 1.50
+
+51 sph 0.0 0.0 0.0  25.0+1      $ detector sphere
+52 sph 0.0 0.0 0.0  25.0
+
+11 kz 0.0 {(5.*sin(5.0/180.*pi))**2./(5.*cos(5.0/180.*pi))**2.} +1 $ cones for detector boundaries on z+
+$12 kz 0.0 {(5.*sin(8.0/180.*pi))**2./(5.*cos(8.0/180.*pi))**2.} +1
+$13 kz 0.0 {(5.*sin(6.0/180.*pi))**2./(5.*cos(6.0/180.*pi))**2.} +1
+$14 kz 0.0 {(5.*sin(9.0/180.*pi))**2./(5.*cos(9.0/180.*pi))**2.} +1
+15 kz 0.0 {(5.*sin(10.0/180.*pi))**2./(5.*cos(10.0/180.*pi))**2.} +1
+16 kz 0.0 {(5.*sin(15.0/180.*pi))**2./(5.*cos(15.0/180.*pi))**2.} +1
+17 kz 0.0 {(5.*sin(25.0/180.*pi))**2./(5.*cos(25.0/180.*pi))**2.} +1
+18 kz 0.0 {(5.*sin(35.0/180.*pi))**2./(5.*cos(35.0/180.*pi))**2.} +1
+19 kz 0.0 {(5.*sin(45.0/180.*pi))**2./(5.*cos(45.0/180.*pi))**2.} +1
+20 kz 0.0 {(5.*sin(55.0/180.*pi))**2./(5.*cos(55.0/180.*pi))**2.} +1
+21 kz 0.0 {(5.*sin(65.0/180.*pi))**2./(5.*cos(65.0/180.*pi))**2.} +1
+22 kz 0.0 {(5.*sin(75.0/180.*pi))**2./(5.*cos(75.0/180.*pi))**2.} +1
+23 kz 0.0 {(5.*sin(85.0/180.*pi))**2./(5.*cos(85.0/180.*pi))**2.} +1
+
+36 kz 0.0 {(5.*sin(5.0/180.*pi))**2./(5.*cos(5.0/180.*pi))**2.} -1 $ cones for detector boundaries on z-
+$35 kz 0.0 {(5.*sin(8.0/180.*pi))**2./(5.*cos(8.0/180.*pi))**2.} -1
+$34 kz 0.0 {(5.*sin(6.0/180.*pi))**2./(5.*cos(6.0/180.*pi))**2.} -1
+$33 kz 0.0 {(5.*sin(7.5/180.*pi))**2./(5.*cos(7.5/180.*pi))**2.} -1
+32 kz 0.0 {(5.*sin(10.0/180.*pi))**2./(5.*cos(10.0/180.*pi))**2.} -1
+31 kz 0.0 {(5.*sin(15.0/180.*pi))**2./(5.*cos(15.0/180.*pi))**2.} -1
+30 kz 0.0 {(5.*sin(25.0/180.*pi))**2./(5.*cos(25.0/180.*pi))**2.} -1
+29 kz 0.0 {(5.*sin(35.0/180.*pi))**2./(5.*cos(35.0/180.*pi))**2.} -1
+28 kz 0.0 {(5.*sin(45.0/180.*pi))**2./(5.*cos(45.0/180.*pi))**2.} -1
+27 kz 0.0 {(5.*sin(55.0/180.*pi))**2./(5.*cos(55.0/180.*pi))**2.} -1
+26 kz 0.0 {(5.*sin(65.0/180.*pi))**2./(5.*cos(65.0/180.*pi))**2.} -1
+25 kz 0.0 {(5.*sin(75.0/180.*pi))**2./(5.*cos(75.0/180.*pi))**2.} -1
+24 kz 0.0 {(5.*sin(85.0/180.*pi))**2./(5.*cos(85.0/180.*pi))**2.} -1
+
+
+[ Cell ]
+1 1 -c1 -1 
+
+100 0 -11 -52 #1 $ Air in front of detector
+$101 0 11 -12 -52 #1
+$102 0 12 -13 -52 #1
+$103 0 13 -14 -52 #1
+$104 0 14 -15 -52 #1
+$ Enter a substitute for above
+104 0 11 -15 -52 #1
+105 0 15 -16 -52 #1
+106 0 16 -17 -52 #1
+107 0 17 -18 -52 #1
+108 0 18 -19 -52 #1
+109 0 19 -20 -52 #1
+110 0 20 -21 -52 #1
+111 0 21 -22 -52 #1
+112 0 22 -23 -52 #1
+
+113 0 23 24 -52 #1
+114 0 -24 25 -52 #1
+115 0 -25 26 -52 #1
+116 0 -26 27 -52 #1
+117 0 -27 28 -52 #1
+118 0 -28 29 -52 #1
+119 0 -29 30 -52 #1
+120 0 -30 31 -52 #1
+121 0 -31 32 -52 #1
+$122 0 -32 33 -52 #1
+$123 0 -33 34 -52 #1
+$124 0 -34 35 -52 #1
+$125 0 -35 36 -52 #1
+$ Enter a substitute for above
+125 0 -32 36 -52 #1
+126 0 -36 -52 #1
+
+200 0 52 -51 -11 $ Detector (inner void) 
+$201 0 52 -51 11 -12
+$202 0 52 -51 12 -13
+$203 0 52 -51 13 -14
+$204 0 52 -51 14 -15
+$ Enter a substitute for above
+204 0 52 -51 11 -15
+205 0 52 -51 15 -16
+206 0 52 -51 16 -17
+207 0 52 -51 17 -18
+208 0 52 -51 18 -19
+209 0 52 -51 19 -20
+210 0 52 -51 20 -21
+211 0 52 -51 21 -22
+212 0 52 -51 22 -23
+213 0 52 -51 23 24
+214 0 52 -51 -24 25
+215 0 52 -51 -25 26
+216 0 52 -51 -26 27
+217 0 52 -51 -27 28
+218 0 52 -51 -28 29
+219 0 52 -51 -29 30
+220 0 52 -51 -30 31
+221 0 52 -51 -31 32
+$222 0 52 -51 -32 33
+$223 0 52 -51 -33 34
+$224 0 52 -51 -34 35
+$225 0 52 -51 -35 36
+$ Enter a substitute for above
+225 0 52 -51 -32 36
+226 0 52 -51 -36
+
+
+
+90 0 -51 #1 #100 $ #101 #102 #103   $ Air               $ 
+	      #104 #105 #106 #107
+              #108 #109 #110 #111 #112
+              #113 #114 #115 #116 #117
+              #118 #119 #120 #121 $ #122 #123 #124
+	      #125 #126
+              #200 $ #201 #202 #203 
+	      #204
+              #205 #206 #207 #208 #209
+              #210 #211 #212 #213 #214
+              #215 #216 #217 #218 #219
+              #220 #221 $ #222 #223 #224
+ 	      #225 #226
+
+99 -1 51 $ Outer Void
+
+[ Mat name color ]
+mat name color
+1 Target brown
+$2 Air {0.25 0.2 1.0}
+$3 Detectors pastelmagenta
+
+$ [ Forced Collisions ]
+$ part = proton
+$ reg    fcl
+$ 1      +1.00
+
+$
+$ User defined values
+$
+$ Detector's Solid angle
+$ 2 4 6 9 12 15 25 35 45 55 65 75 85
+$ Symmetry is needed, 
+
+$set:c01[ 2*pi*(cos(0.0/180.*pi) - cos(2.0/180.*pi)) ]   $ solid angle for N01
+$set:c02[ 2*pi*(cos(2.0/180.*pi) - cos(4.0/180.*pi)) ]   $ solid angle for N02
+set:c03[ 2*pi*(cos(0.0/180.*pi) - cos(4.0/180.*pi)) ]   $ solid angle for N03
+set:c04[ 2*pi*(cos(4.0/180.*pi) - cos(8.0/180.*pi)) ]   $ solid angle for N04
+set:c05[ 2*pi*(cos(8.0/180.*pi) - cos(12.0/180.*pi)) ]  $ solid angle for N05
+set:c06[ 2*pi*(cos(12.0/180.*pi) - cos(15.0/180.*pi)) ] $ solid angle for N06
+set:c07[ 2*pi*(cos(15.0/180.*pi) - cos(25.0/180.*pi)) ] $ solid angle for N07
+set:c08[ 2*pi*(cos(25.0/180.*pi) - cos(35.0/180.*pi)) ] $ solid angle for N08
+set:c09[ 2*pi*(cos(35.0/180.*pi) - cos(45.0/180.*pi)) ] $ solid angle for N09
+set:c10[ 2*pi*(cos(45.0/180.*pi) - cos(55.0/180.*pi)) ] $ solid angle for N10
+set:c11[ 2*pi*(cos(55.0/180.*pi) - cos(65.0/180.*pi)) ] $ solid angle for N11
+set:c12[ 2*pi*(cos(65.0/180.*pi) - cos(75.0/180.*pi)) ] $ solid angle for N12
+set:c13[ 2*pi*(cos(75.0/180.*pi) - cos(85.0/180.*pi)) ] $ solid angle for N13
+set:c14[ 2*pi*(cos(85.0/180.*pi) - cos(90.0/180.*pi)) ] $ solid angle for N14
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  100  200  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-01.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  101  201  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-02.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  102  202  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-03.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  103  203  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-04.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  104  204  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-05.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  105  205  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-06.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  106  206  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-07.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  107  207  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-08.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  108  208  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-09.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  109  209  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-10.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  110  210  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-11.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  111  211  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-12.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  112  212  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-13.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  113  213  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-14.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  114  214  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-15.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  115  215  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-16.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  116  216  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-17.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  117  217  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-18.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  118  218  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-19.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  119  219  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-20.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  120  220  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-21.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  121  221  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-22.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  122  222  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-23.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  123  223  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-24.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ] off
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  124  224  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-25.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  125  225  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-26.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+[ T-cross ]
+part = neutron
+mesh = reg
+ reg = 1
+  r-from r-to area
+  126  226  1.0
+e-type = 3
+ne = 400
+emin = 1e-2
+emax = 150
+unit =    2            # unit 2 is [1/MeV/source]
+axis =  eng            # axis of output
+file = detector-27.out   # file name of output for the above axis
+output = f-curr          # surface forward crossing flux
+epsout =    0            # (D=0) generate eps file by ANGEL
+
+
+[ T-gshow ]
+mesh   = xyz
+x-type = 2
+nx     = 1
+xmin   = -1.
+xmax   = 1.
+y-type = 2
+ny     = 500
+ymin   = -30
+ymax   = 30
+z-type = 2
+nz     = 500
+zmin   = -30
+zmax   = 30
+axis   = yz
+output = 6
+file   = gshow.out
+resol  = 2
+width  = 1.5
+epsout = 1
+angel  = noms nofr port
+
+[ T-3Dshow ] 
+x0=-90
+y0=-50
+z0= 150
+material = 1 
+1 2 3
+output = 3
+l-the = -30
+l-phi = 60
+l-dst = 1500
+e-the = -35
+e-phi = 30
+w-wdt = 200
+w-hgt = 200
+w-dst = 800
+heaven = y
+mirror = 0
+line = 2
+r-out = 4000
+shadowr = 2
+x-txt = x (cm)
+y-txt = y (cm)
+z-txt = z (cm)
+angel = nofr noms
+epsout = 1
+file = 3dshow.out
+resol = 10
+
+
+
+
+
+
+
+
+
+
+
+
