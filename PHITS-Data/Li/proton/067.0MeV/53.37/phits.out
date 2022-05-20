@@ -10,23 +10,23 @@
           |                                                         |
           |                                                         |
           |       Particle and Heavy Ion Transport code System      |
-          |                      Version =  3.260                   |
+          |                      Version =  3.240                   |
           |                       developed by                      |
+          |                                                         |
+          |                     Koji NIITA (RIST),                  |
           |                                                         |
           |  Tatsuhiko SATO, Yosuke IWAMOTO, Shintaro HASHIMOTO,    |
           |    Tatsuhiko OGAWA, Takuya FURUTA, Shinichiro ABE,      |
           |    Takeshi KAI, Norihiro MATSUDA, Yusuke MATSUYA,       |
-          | Yuho HIRATA, Lan YAO, Pi-En TSAI, Hunter RATLIFF (JAEA),|
+          |       Hunter RATLIFF, Lan YAO, Pi-En TSAI (JAEA),       |
           |                                                         |
           |            Hiroshi IWASE, Yasuhito SAKAKI (KEK),        |
           |                                                         |
-          |           Nobuhiro SHIGYO (Kyushu University),          |
+          |           Nobuhiro SHIGYO (Kyushu University), and      |
           |                                                         |
-          |      Lembit SIHVER (Technische Universitat Wien), and   |
+          |        Lembit SIHVER (Technische Universitat Wien)      |
           |                                                         |
-          |                     Koji NIITA (RIST)                   |
-          |                                                         |
-          |                 Last Revised  2021-09-01                |
+          |                 Last Revised  2021-03-12                |
           |_________________________________________________________|
 
       _________________________ [ Job Title ] _______________________ 
@@ -35,8 +35,8 @@
      |  Different Projectile and Target combinations.                |
      |_______________________________________________________________|
 
-                        Starting Date = 2022-05-14
-                        Starting Time = 21h 47m 50
+                        Starting Date = 2022-05-18
+                        Starting Time = 19h 40m 18
 
 >>> Input Echo >>>=============================================================
 
@@ -77,7 +77,7 @@ Different Projectile and Target combinations.
  iprofr   =           0     # [EGS](D=1) Doppler broadening, 0=>Ignore 1=>Consider
  kmout    =           1     # (D=0) 1: MAT and DATA echo from MCNP part
  jmout    =           1     # (D=0) Den.echo, 0:input, 1:number, 2:weight
- file(1)  = C:\Users\schmitz\phits # (D=PhitsPath) PHITS install folder name
+ file(1)  = /home/bschmitz/phits/phits # (D=PhitsPath) PHITS install folder name
  file(6)  = phits.out       # (D=phits.out) general output file name
 
 [ Source ]
@@ -2395,7 +2395,7 @@ MAT[ 1 ]
 [END] of Input Echo <<<========================================================
 
 <<< Report of real Geometry memory >>>
-*           GG/CG memory =     1365
+*           GG/CG memory =     1267
 *     total memory: mdas = 80000000
 *                percent =     0.00 %
 
@@ -2405,9 +2405,9 @@ MAT[ 1 ]
 *                percent =     0.00 %
 
 <<< Report of material memory for low energy>>>
-*    low energy material =     2334
+*    low energy material =   113147
 *     total memory: mdas = 80000000
-*                percent =     0.00 %
+*                percent =     0.14 %
 
 <<< Report of real tally memory >>>
 *      real tally memory =     9699
@@ -2415,9 +2415,9 @@ MAT[ 1 ]
 *                percent =     0.01 %
 
 <<< Report of temporary tally memory >>>
-* temporary tally memory =   148071
+* temporary tally memory =   258786
 *     total memory: mdas = 80000000
-*                percent =     0.19 %
+*                percent =     0.32 %
 
 <<< Report of other memory >>>
 *           other memory =    14024
@@ -2425,9 +2425,9 @@ MAT[ 1 ]
 *                percent =     0.02 %
 
 <<< Report of total memory >>>
-*      used total memory =   153072
+*      used total memory =   263787
 *     total memory: mdas = 80000000
-*                percent =     0.19 %
+*                percent =     0.33 %
 *                ---------------------
 
 
@@ -2456,17 +2456,17 @@ MAT[ 1 ]
           Li000 JENDL-4PA_photon file (date 120613 by JAEA with njoy99)
              mat 300      06/13/12
 
-** tables from file = <<< fendl/proton/03Li006.ace
-   3006.32h 1145174
-  Li006 jendl-4.0/he proton njoy2016.49.r2
-       mat 325      04/07/21
+** tables from file = <<< fendl/03Li006.ace
+   3006.32h   31398
+  3-Li-6 for p FENDL-3.0 from ENDF/B-VII with NJOY99.364+  on 20120229
+       mat 325      06/11/12
 
-** tables from file = <<< fendl/proton/03Li007.ace
-   3007.32h 1799524
-  Li007 jendl-4.0/he proton njoy2016.49.r2
-       mat 328      04/07/21
+** tables from file = <<< fendl/03Li007.ace
+   3007.32h   38002
+  3-Li-7 for p FENDL-3.0 from ENDF/B-VII with NJOY99.364+  on 20120229
+       mat 328      06/11/12
 
-*** total length =     2946840
+*** total length =       71542
 
  any neutrons with energy greater than emax = 2.00000E+01
  from the source or from a collision will be resampled.
@@ -2474,7 +2474,378 @@ MAT[ 1 ]
  neutron cross sections outside the range
  from 1.0000E-02 to 2.0000E+01 MeV are expunged.
 
+** tables from file = <<< ele/Li000.j40e
+   3000.50e    2331
+
+                        03/28/2012
+ ## warning. hmaterial    1 has been set to a conductor.
+
 *** decimal words of dynamically allocated storage
-     cross sections     5893680
-     total              5893680     =    23574720 bytes
+     cross sections      143084
+     total               143084     =      572336 bytes
      available (mdas) 160000000
+
+-------------------------------------------------------------------------------
+bat[       1] ncas =      100000000. : rijk    =   6.6472990614010000E+012
+          cpu time =   5 h. 49 m. 18.64 s.
+
+-------------------------------------------------------------------------------
+bat[       2] ncas =      200000000. : rijk    =  -2.2723022018578912E+152
+          cpu time =   5 h. 49 m. 15.77 s.
+
+-------------------------------------------------------------------------------
+bat[       3] ncas =      300000000. : rijk    =   1.5460934754358997E-140
+          cpu time =   5 h. 49 m. 23.37 s.
+
+-------------------------------------------------------------------------------
+bat[       4] ncas =      400000000. : rijk    =   1.1114844043507675E-302
+          cpu time =   5 h. 49 m. 13.23 s.
+
+-------------------------------------------------------------------------------
+bat[       5] ncas =      500000000. : rijk    =   2.9652550100992216E+035
+          cpu time =   5 h. 49 m.  9.31 s.
+
+-------------------------------------------------------------------------------
+bat[       6] ncas =      600000000. : rijk    =  -2.2016598614690276E+134
+          cpu time =   5 h. 49 m. 16.94 s.
+
+-------------------------------------------------------------------------------
+bat[       7] ncas =      700000000. : rijk    =   2.4144560963925530E+163
+          cpu time =   5 h. 49 m. 19.82 s.
+
+-------------------------------------------------------------------------------
+bat[       8] ncas =      800000000. : rijk    =   2.5276028661148481E-173
+          cpu time =   5 h. 49 m. 25.81 s.
+
+-------------------------------------------------------------------------------
+bat[       9] ncas =      900000000. : rijk    =   1.6240474504082430E+010
+          cpu time =   5 h. 49 m. 24.23 s.
+
+-------------------------------------------------------------------------------
+bat[      10] ncas =     1000000000. : rijk    =   1.4539411243053338E-023
+          cpu time =   5 h. 49 m. 10.58 s.
+
+-------------------------------------------------------------------------------
+bat[      11] ncas =     1100000000. : rijk    =   2.9185288031298021E-214
+          cpu time =   5 h. 49 m. 16.12 s.
+
+-------------------------------------------------------------------------------
+bat[      12] ncas =     1200000000. : rijk    =  -2.9127556219234756E-274
+          cpu time =   5 h. 49 m. 12.53 s.
+
+-------------------------------------------------------------------------------
+bat[      13] ncas =     1300000000. : rijk    =  -1.2706124382442440E-285
+          cpu time =   5 h. 49 m. 21.05 s.
+
+-------------------------------------------------------------------------------
+bat[      14] ncas =     1400000000. : rijk    =   1.3217072205052407E-033
+          cpu time =   5 h. 49 m.  9.23 s.
+
+-------------------------------------------------------------------------------
+bat[      15] ncas =     1500000000. : rijk    =  -6.2375829398297475E+084
+          cpu time =   5 h. 49 m.  9.62 s.
+
+-------------------------------------------------------------------------------
+bat[      16] ncas =     1600000000. : rijk    =   2.3513518689367009E-282
+          cpu time =   5 h. 49 m. 23.29 s.
+
+-------------------------------------------------------------------------------
+bat[      17] ncas =     1700000000. : rijk    =  -4.3819060232069276E+126
+          cpu time =   5 h. 49 m. 13.54 s.
+
+-------------------------------------------------------------------------------
+bat[      18] ncas =     1800000000. : rijk    =  -1.3683005677031308E+188
+          cpu time =   5 h. 49 m. 11.89 s.
+
+-------------------------------------------------------------------------------
+bat[      19] ncas =     1900000000. : rijk    =   2.2033032940934568E+045
+          cpu time =   5 h. 49 m. 12.52 s.
+
+-------------------------------------------------------------------------------
+bat[      20] ncas =     2000000000. : rijk    =  -3.4609286879595958E+072
+          cpu time =   5 h. 49 m. 13.07 s.
+
+-------------------------------------------------------------------------------
+bat[      21] ncas =     2100000000. : rijk    =   7.2791369075624607E-046
+          cpu time =   5 h. 49 m. 19.87 s.
+
+-------------------------------------------------------------------------------
+bat[      22] ncas =     2200000000. : rijk    =  -8.5672787587786910E-124
+          cpu time =   5 h. 49 m. 18.03 s.
+
+-------------------------------------------------------------------------------
+bat[      23] ncas =     2300000000. : rijk    =  -8.4587125658677239E+005
+          cpu time =   5 h. 49 m. 22.68 s.
+
+-------------------------------------------------------------------------------
+bat[      24] ncas =     2400000000. : rijk    =   6.0108423547910181E-004
+          cpu time =   5 h. 49 m. 13.55 s.
+
+-------------------------------------------------------------------------------
+bat[      25] ncas =     2500000000. : rijk    =   5.6396567977318791E-268
+          cpu time =   5 h. 49 m. 12.87 s.
+
+-------------------------------------------------------------------------------
+bat[      26] ncas =     2600000000. : rijk    =  -2.2999233172531878E+017
+          cpu time =   5 h. 49 m.  9.90 s.
+
+-------------------------------------------------------------------------------
+bat[      27] ncas =     2700000000. : rijk    =  -1.6947800042202547E-093
+          cpu time =   5 h. 49 m. 27.09 s.
+
+-------------------------------------------------------------------------------
+bat[      28] ncas =     2800000000. : rijk    =   6.3094072984834916E+026
+          cpu time =   5 h. 49 m. 10.19 s.
+
+-------------------------------------------------------------------------------
+bat[      29] ncas =     2900000000. : rijk    =  -4.5780637854441904E-268
+          cpu time =   5 h. 49 m. 58.55 s.
+
+-------------------------------------------------------------------------------
+bat[      30] ncas =     3000000000. : rijk    =  -5.3558487625383416E-205
+          cpu time =   5 h. 50 m. 17.45 s.
+
+-------------------------------------------------------------------------------
+bat[      31] ncas =     3100000000. : rijk    =   8.8265504963752248E+216
+          cpu time =   5 h. 49 m. 25.26 s.
+
+-------------------------------------------------------------------------------
+bat[      32] ncas =     3200000000. : rijk    =  -8.3042721851559149E+058
+          cpu time =   5 h. 49 m.  8.06 s.
+
+-------------------------------------------------------------------------------
+bat[      33] ncas =     3300000000. : rijk    =   3.4659921977672393E+205
+          cpu time =   5 h. 49 m. 20.67 s.
+
+-------------------------------------------------------------------------------
+bat[      34] ncas =     3400000000. : rijk    =   4.9889687391256531E+122
+          cpu time =   5 h. 49 m. 23.17 s.
+
+-------------------------------------------------------------------------------
+bat[      35] ncas =     3500000000. : rijk    =  -8.6926999909619076E-164
+          cpu time =   5 h. 49 m. 15.28 s.
+
+-------------------------------------------------------------------------------
+bat[      36] ncas =     3600000000. : rijk    =   3.3264668717102568E-255
+          cpu time =   5 h. 49 m. 16.64 s.
+
+-------------------------------------------------------------------------------
+bat[      37] ncas =     3700000000. : rijk    =  -5.6168264480128456E-119
+          cpu time =   5 h. 49 m. 16.21 s.
+
+-------------------------------------------------------------------------------
+bat[      38] ncas =     3800000000. : rijk    =   8.0108213370990439E+134
+          cpu time =   5 h. 49 m. 19.39 s.
+
+-------------------------------------------------------------------------------
+bat[      39] ncas =     3900000000. : rijk    =  -4.4139064120969819E+043
+          cpu time =   5 h. 49 m. 21.07 s.
+
+-------------------------------------------------------------------------------
+bat[      40] ncas =     4000000000. : rijk    =  -2.7025446753483582E-226
+          cpu time =   5 h. 49 m. 10.58 s.
+
+-------------------------------------------------------------------------------
+bat[      41] ncas =     4100000000. : rijk    =  -4.6339366785207131E-234
+          cpu time =   5 h. 49 m. 12.48 s.
+
+-------------------------------------------------------------------------------
+bat[      42] ncas =     4200000000. : rijk    =  -3.0050217044146097E-182
+          cpu time =   5 h. 49 m. 10.67 s.
+
+-------------------------------------------------------------------------------
+bat[      43] ncas =     4300000000. : rijk    =  -2.8684139816992652E+112
+          cpu time =   5 h. 49 m. 15.18 s.
+
+-------------------------------------------------------------------------------
+bat[      44] ncas =     4400000000. : rijk    =  -7.5083568637360719E+093
+          cpu time =   5 h. 49 m. 11.33 s.
+
+-------------------------------------------------------------------------------
+bat[      45] ncas =     4500000000. : rijk    =   1.2056189102788413E-282
+          cpu time =   5 h. 49 m. 20.26 s.
+
+-------------------------------------------------------------------------------
+bat[      46] ncas =     4600000000. : rijk    =   3.6630831160827702E-196
+          cpu time =   5 h. 49 m. 30.23 s.
+
+-------------------------------------------------------------------------------
+bat[      47] ncas =     4700000000. : rijk    =  -4.5887380939209598E+277
+          cpu time =   5 h. 49 m. 13.61 s.
+
+-------------------------------------------------------------------------------
+bat[      48] ncas =     4800000000. : rijk    =   3.1855173851592376E+060
+          cpu time =   5 h. 49 m.  9.06 s.
+
+-------------------------------------------------------------------------------
+bat[      49] ncas =     4900000000. : rijk    =  -3.9240977654959404E+124
+          cpu time =   5 h. 49 m. 28.40 s.
+
+-------------------------------------------------------------------------------
+bat[      50] ncas =     5000000000. : rijk    =  -5.7193104986192237E-114
+          cpu time =   5 h. 49 m. 17.11 s.
+
+===============================================================================
+
+ Summary for the end of job
+
+-------------------------------------------------------------------------------
+ number of analyz call vs ncol
+-------------------------------------------------------------------------------
+     ncol          number
+        1              1.   : start of calculation            
+        2              1.   : end of calculation              
+        3             50.   : end of a batch                  
+        4     5000000000.   : source                          
+        5              0.   : detection of geometry error/warn
+        6              0.   : recovery from geometry warning  
+        7              0.   : termination by geometry error   
+        8          19330.   : termination by weight cut-off   
+        9              0.   : termination by time cut-off     
+       10    24678835234.   : geometry boundary crossing      
+       11      530698783.   : termination by energy cut-off   
+       12     5010788796.   : termination by escape or leakage
+       13       69929158.   : reaction : (n,x) type           
+       14     1162635193.   : reaction : (n,n'x) type         
+       15    13440274075.   : sequential transport for tally  
+
+-------------------------------------------------------------------------------
+ List of transport particles
+-------------------------------------------------------------------------------
+     Name      kf-code        mass       charge   baryon
+     proton       2212        938.3         1       1
+     neutron      2112        939.6         0       1
+     positron      -11          0.5         1       0
+     photon         22          0.0         0       0
+     deuteron  1000002       1875.6         1       2
+     triton    1000003       2808.9         1       3
+     3he       2000003       2808.4         2       3
+     alpha     2000004       3727.4         2       4
+
+-------------------------------------------------------------------------------
+ prod. particles       number        weight        weight per source
+-------------------------------------------------------------------------------
+     proton        721924321.     7.2192432E+08     1.4438486E-01
+     neutron       227103972.     2.2702095E+08     4.5404190E-02
+     alpha         217488147.     2.1747437E+08     4.3494873E-02
+     deuteron      151901637.     1.5189724E+08     3.0379447E-02
+     triton         47297741.     4.7297740E+07     9.4595481E-03
+     3he            40074521.     4.0071221E+07     8.0142443E-03
+     photon         32081983.     3.2081971E+07     6.4163942E-03
+     positron            424.     4.2400000E+02     8.4800000E-08
+
+-------------------------------------------------------------------------------
+ particle decays       number        weight        weight per source
+-------------------------------------------------------------------------------
+     positron            424.     4.2400000E+02     8.4800000E-08
+
+-------------------------------------------------------------------------------
+ stop. particles.    number        weight        weight per source
+-------------------------------------------------------------------------------
+     nucleus       526431324.     5.2643131E+08     1.0528626E-01
+     alpha         216967413.     2.1695374E+08     4.3390748E-02
+     proton        199004239.     1.9900423E+08     3.9800847E-02
+     deuteron      142488458.     1.4248415E+08     2.8496830E-02
+     triton         46322552.     4.6322551E+07     9.2645103E-03
+     3he            39813724.     3.9810432E+07     7.9620863E-03
+     photon         19942028.     1.9942022E+07     3.9884045E-03
+     neutron         5315540.     5.3090558E+06     1.0618112E-03
+     electron         635069.     6.3506900E+05     1.2701380E-04
+     positron           1709.     1.7090000E+03     3.4180000E-07
+
+-------------------------------------------------------------------------------
+ leak. particles       number        weight        weight per source
+-------------------------------------------------------------------------------
+     proton       4776271531.     4.7762715E+09     9.5525431E-01
+     neutron       214000802.     2.0990473E+08     4.1980945E-02
+     photon         12136286.     1.2136280E+07     2.4272559E-03
+     deuteron        6939668.     6.9395876E+06     1.3879175E-03
+     triton           773248.     7.7324800E+05     1.5464960E-04
+     alpha            417722.     4.1762295E+05     8.3524589E-05
+     3he              187291.     1.8728378E+05     3.7456755E-05
+     electron          51627.     5.1627000E+04     1.0325400E-05
+     nucleus            8628.     8.6280000E+03     1.7256000E-06
+     positron           1993.     1.9930000E+03     3.9860000E-07
+
+-------------------------------------------------------------------------------
+ source: maxcas    maxbch      irskip   average weight          total source
+-------------------------------------------------------------------------------
+   100000000          50           0    1.0000000E+00    5.0000000000000E+09
+
+-------------------------------------------------------------------------------
+ used ATIMA database
+-------------------------------------------------------------------------------
+     for dedx  =       16 / mdbatima =      500
+
+-------------------------------------------------------------------------------
+ CG error summary
+-------------------------------------------------------------------------------
+ Number of lost particles     =     0 / nlost =       10
+ Number of geometry recovering =     0
+ Number of unrecovered errors =     0
+
+-------------------------------------------------------------------------------
+      initial random seed =   6.6472990614010000E+012
+ next initial random seed =   4.3065962982142690E+193
+
+-------------------------------------------------------------------------------
+ job termination date : 2022/05/19
+                 time :   13:58:46
+
+-------------------------------------------------------------------------------
+    CPU time and number of event called in PHITS
+-------------------------------------------------------------------------------
+
+                             sec
+total cpu time =      1048008.20
+
+
+                           count
+      analysis =    49893161289.  : data processing
+         nevap =      795040233.  : evaporation
+        dexgam =       31869146.  : de-excitation
+         nreac =     1238028166.  : atomic and nuclear reactions
+         dklos =            424.  : particle decay
+         hydro =              0.  : nucleon-nucleon scattering
+        n-data =      470543148.  : neutron data library
+        h-data =              0.  : proton data library
+        p-data =              0.  : photon data library
+        e-data =              0.  : electron data library
+        p-egs5 =         686082.  : photon interaction with EGS5
+        e-egs5 =        4089880.  : electron interaction with EGS5
+      e-tsmode =              0.  : electron track structure mode
+    ion-tsmode =              0.  : ion track structure mode
+     photonucl =            212.  : photo-nuclear reaction
+       mu-reac =              0.  : muon-induced nuclear reaction
+       mu-brem =              0.  : muon-induced bremsstrahlung
+       mu-pprd =              0.  : muon-induced pair production
+        mu-cap =              0.  : muon capture in nucleus
+         elast =      494490446.  : elastic scattering
+         ncasc =     1514947340.  : nuclear reaction model
+
+       bertini =            404.  : Bertini model
+        isobar =              0.  : isobar model
+           JAM =              0.  : JAM model
+           QMD =              0.  : JQMD model
+        JAMQMD =              0.  : JAMQMD model
+          INCL =     1505297423.  : INCL model
+        INCELF =              0.  : INCELF model
+     frag data =              0.  : user defined cross section
+       SCINFUL =              0.  : SCINFUL mode
+
+>>> Citation Request >>>=======================================================
+
+ This execution uses model(s) that must be explicitly cited in addition to
+ the PHITS original document: T.Sato et al., J.Nucl.Sci.Technol.55, 684-690 (2018).
+ Please refer the following document(s) in your publication using this result
+
+ The INCL model:
+    A. Boudard et al., Phys. Rev C87, 014606 (2013).
+
+ The EGS5 code:
+    H. Hirayama et al., SLAC-R-730 (2005) and KEK Report 2005-8 (2005)
+
+ The KUROTAMA model:
+    K. Iida, A. Kohama, and K. Oyamatsu, J. Phys. Soc. Japan 76, 044201 (2007).
+
+ END 
