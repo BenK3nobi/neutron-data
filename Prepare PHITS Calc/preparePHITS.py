@@ -420,7 +420,15 @@ if __name__ == "__main__":
             myBat.write('call eachrun.bat '+str(x[0])+' '+str(float(x[2])).zfill(5)+'MeV '+str(x[1])+' '+str(x[3])+'\n')
             myBat.close()
             label = label+1
-    
+            
+    #%% Write errorlist
+    if True:
+        label = 0
+        for x in ErrorList:
+            myBat = open(r'./autorun-dir/'+str(label)+'.bat','w+')
+            myBat.write('call eachrun.bat '+x[1]+' '+x[2]+' '+x[0]+' '+x[3]+'\n')
+            myBat.close()
+            label = label+1
     #%%
     # Create all energy files needed
     ListOfEnergies = list(Energylist)+MaximalEnergies
