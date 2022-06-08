@@ -352,7 +352,7 @@ if __name__ == "__main__":
     Energylist = np.arange(3,99,2) # in MeV
     
     # projectile: proton or deuteron
-    projectile = ['proton']#, 'deuter']
+    projectile = ['deuter']#, 'proton']
     # converter elements
     converter = ['Li','LiF','Be','Va','Ta']
 
