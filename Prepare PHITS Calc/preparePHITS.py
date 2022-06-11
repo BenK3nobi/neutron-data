@@ -339,7 +339,7 @@ def eloss_calc_analytical(distance, energy_in, e_to_range, e_to_dex_antiderivati
     return [e_range, e_energy]
 
 def removeDuplicates(lst):
-    return [t for t in (set(tuple(i) for i in lst))]
+    return [t for t in (set(i for i in lst))]
 
 #%% Main part of the script
 if __name__ == "__main__":

@@ -35,8 +35,8 @@
      |  Different Projectile and Target combinations.                |
      |_______________________________________________________________|
 
-                        Starting Date = 2022-06-02
-                        Starting Time = 13h 06m 55
+                        Starting Date = 2022-06-09
+                        Starting Time = 10h 07m 09
 
 >>> Input Echo >>>=============================================================
 
@@ -2471,3 +2471,218 @@ MAT[ 1 ]
      cross sections      221942
      total               221942     =      887768 bytes
      available (mdas) 160000000
+
+-------------------------------------------------------------------------------
+bat[       1] ncas =      500000000.
+ bitrseed = 0100001010011000001011101100011110011000110110100110010000000000
+          cpu time =   2 h. 48 m. 51.56 s.
+
+-------------------------------------------------------------------------------
+bat[       2] ncas =     1000000000.
+ bitrseed = 1101101111010011011000101101110001100110110010110001010100010001
+          cpu time =   2 h. 49 m.  4.32 s.
+
+-------------------------------------------------------------------------------
+bat[       3] ncas =     1500000000.
+ bitrseed = 0001001110011001001001110000100100110111001111011100001000101100
+          cpu time =   2 h. 48 m. 45.05 s.
+
+-------------------------------------------------------------------------------
+bat[       4] ncas =     2000000000.
+ bitrseed = 0000010101110101110110100110011001100101000001100111100100101101
+          cpu time =   2 h. 48 m. 43.08 s.
+
+-------------------------------------------------------------------------------
+bat[       5] ncas =     2500000000.
+ bitrseed = 0011011010010000100111110110001101100001010011100000011100000110
+          cpu time =   2 h. 48 m. 36.16 s.
+
+-------------------------------------------------------------------------------
+bat[       6] ncas =     3000000000.
+ bitrseed = 1100001110001001100010001100011001110101000011000110100101010100
+          cpu time =   2 h. 48 m. 46.02 s.
+
+-------------------------------------------------------------------------------
+bat[       7] ncas =     3500000000.
+ bitrseed = 0110110011111001100110101011100000010010001000001101100100111101
+          cpu time =   2 h. 48 m. 51.94 s.
+
+-------------------------------------------------------------------------------
+bat[       8] ncas =     4000000000.
+ bitrseed = 0000101100011000111110010011011110110000110001011001110010110101
+          cpu time =   2 h. 48 m. 37.55 s.
+
+-------------------------------------------------------------------------------
+bat[       9] ncas =     4500000000.
+ bitrseed = 1000111101111101011101111011110101001010011101000111000001010111
+          cpu time = -21.621 s.
+
+-------------------------------------------------------------------------------
+bat[      10] ncas =     5000000000.
+ bitrseed = 0001011101011011011000011100010110101100100111100111010011101011
+          cpu time =   2 h. 48 m. 37.13 s.
+
+===============================================================================
+
+ Summary for the end of job
+
+-------------------------------------------------------------------------------
+ number of analyz call vs ncol
+-------------------------------------------------------------------------------
+     ncol          number
+        1              1.   : start of calculation            
+        2              1.   : end of calculation              
+        3             10.   : end of a batch                  
+        4     5000000000.   : source                          
+        5              0.   : detection of geometry error/warn
+        6              0.   : recovery from geometry warning  
+        7              0.   : termination by geometry error   
+        8          45084.   : termination by weight cut-off   
+        9              0.   : termination by time cut-off     
+       10    37262873203.   : geometry boundary crossing      
+       11     4992418162.   : termination by energy cut-off   
+       12       39513556.   : termination by escape or leakage
+       13       17960206.   : reaction : (n,x) type           
+       14    35762220834.   : reaction : (n,n'x) type         
+       15       12219001.   : sequential transport for tally  
+
+-------------------------------------------------------------------------------
+ List of transport particles
+-------------------------------------------------------------------------------
+     Name      kf-code        mass       charge   baryon
+     proton       2212        938.3         1       1
+     neutron      2112        939.6         0       1
+     positron      -11          0.5         1       0
+     photon         22          0.0         0       0
+     deuteron  1000002       1875.6         1       2
+     triton    1000003       2808.9         1       3
+     3he       2000003       2808.4         2       3
+     alpha     2000004       3727.4         2       4
+
+-------------------------------------------------------------------------------
+ prod. particles       number        weight        weight per source
+-------------------------------------------------------------------------------
+     photon         56875101.     5.6874989E+07     1.1374998E-02
+     neutron        30647315.     3.0647182E+07     6.1294364E-03
+     proton          3996500.     3.9964870E+06     7.9929740E-04
+     positron         491013.     4.9101050E+05     9.8202100E-05
+     deuteron           9511.     9.5110000E+03     1.9022000E-06
+     alpha              2719.     2.7190000E+03     5.4380000E-07
+     triton             1744.     1.7440000E+03     3.4880000E-07
+     3he                   1.     1.0000000E+00     2.0000000E-10
+
+-------------------------------------------------------------------------------
+ particle decays       number        weight        weight per source
+-------------------------------------------------------------------------------
+     positron         491013.     4.9101050E+05     9.8202100E-05
+
+-------------------------------------------------------------------------------
+ stop. particles.    number        weight        weight per source
+-------------------------------------------------------------------------------
+     deuteron     4985493150.     4.9854932E+09     9.9709863E-01
+     photon         38376231.     3.8376196E+07     7.6752392E-03
+     nucleus        14530840.     1.4530840E+07     2.9061680E-03
+     electron       12714554.     1.2714504E+07     2.5429009E-03
+     proton          3693761.     3.6937490E+06     7.3874980E-04
+     neutron         1014181.     1.0141680E+06     2.0283360E-04
+     positron         800504.     8.0049850E+05     1.6009970E-04
+     alpha              2568.     2.5680000E+03     5.1360000E-07
+     triton             1682.     1.6820000E+03     3.3640000E-07
+     3he                   1.     1.0000000E+00     2.0000000E-10
+
+-------------------------------------------------------------------------------
+ leak. particles       number        weight        weight per source
+-------------------------------------------------------------------------------
+     neutron        29578054.     2.9575508E+07     5.9151016E-03
+     photon          9421825.     9.4217525E+06     1.8843505E-03
+     proton           297070.     2.9706900E+05     5.9413800E-05
+     electron         175896.     1.7589500E+05     3.5179000E-05
+     positron          39943.     3.9943000E+04     7.9886000E-06
+     deuteron            556.     5.5600000E+02     1.1120000E-07
+     alpha               150.     1.5000000E+02     3.0000000E-08
+     triton               62.     6.2000000E+01     1.2400000E-08
+
+-------------------------------------------------------------------------------
+ source: maxcas    maxbch      irskip   average weight          total source
+-------------------------------------------------------------------------------
+   500000000          10           0    1.0000000E+00    5.0000000000000E+09
+
+-------------------------------------------------------------------------------
+ used ATIMA database
+-------------------------------------------------------------------------------
+     for dedx  =        5 / mdbatima =      500
+
+-------------------------------------------------------------------------------
+ CG error summary
+-------------------------------------------------------------------------------
+ Number of lost particles     =     0 / nlost =       10
+ Number of geometry recovering =     0
+ Number of unrecovered errors =     0
+
+-------------------------------------------------------------------------------
+ initial random seed:
+   bitrseed = 0100001010011000001011101100011110011000110110100110010000000000
+ next initial random seed:
+   bitrseed = 0110100000100010111000001110001111001110100100011111101000111001
+
+-------------------------------------------------------------------------------
+ job termination date : 2022/06/10
+                 time :   14:16:35
+
+-------------------------------------------------------------------------------
+    CPU time and number of event called in PHITS
+-------------------------------------------------------------------------------
+
+                             sec
+total cpu time =        14965.64
+
+
+                           count
+      analysis =    83087204972.  : data processing
+         nevap =       14543416.  : evaporation
+        dexgam =       14519811.  : de-excitation
+         nreac =    35780764308.  : atomic and nuclear reactions
+         dklos =         491013.  : particle decay
+         hydro =              0.  : nucleon-nucleon scattering
+        n-data =    35692655202.  : neutron data library
+        h-data =              0.  : p, d, a data library
+        p-data =              0.  : photon data library
+        e-data =              0.  : electron data library
+        p-egs5 =        3970742.  : photon interaction with EGS5
+        e-egs5 =       68533243.  : electron interaction with EGS5
+      e-tsmode =              0.  : electron track structure mode
+    ion-tsmode =              0.  : ion track structure mode
+     photonucl =              2.  : photo-nuclear reaction
+       mu-reac =              0.  : muon-induced nuclear reaction
+       mu-brem =              0.  : muon-induced bremsstrahlung
+       mu-pprd =              0.  : muon-induced pair production
+        mu-cap =              0.  : muon capture in nucleus
+         elast =           7880.  : elastic scattering
+         ncasc =       56668654.  : nuclear reaction model
+
+       bertini =              0.  : Bertini model
+        isobar =              0.  : isobar model
+           JAM =              0.  : JAM model
+           QMD =              0.  : JQMD model
+        JAMQMD =              0.  : JAMQMD model
+          INCL =       56668654.  : INCL model
+        INCELF =              0.  : INCELF model
+     frag data =              0.  : user defined cross section
+       SCINFUL =              0.  : SCINFUL mode
+
+>>> Citation Request >>>=======================================================
+
+ This execution uses model(s) that must be explicitly cited in addition to
+ the PHITS original document: T.Sato et al., J.Nucl.Sci.Technol.55, 684-690 (2018).
+ Please refer the following document(s) in your publication using this result
+
+ The INCL model:
+    A. Boudard et al., Phys. Rev C87, 014606 (2013).
+
+ The EGS5 code:
+    H. Hirayama et al., SLAC-R-730 (2005) and KEK Report 2005-8 (2005)
+
+ The KUROTAMA model:
+    K. Iida, A. Kohama, and K. Oyamatsu, J. Phys. Soc. Japan 76, 044201 (2007).
+
+ END 
