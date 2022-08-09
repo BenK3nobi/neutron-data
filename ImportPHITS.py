@@ -17,6 +17,7 @@ import os
 import csv
 import pandas as pd
 import tqdm
+from scipy.interpolate import interp1d
 
 ## Variables
 path = './'
@@ -276,80 +277,190 @@ def look_up_angle(detectornumber):
 
 #%%
 if __name__ == "__main__":
-    # Preallocate dataframe: 
-    Column_Names = ['Element','Projectile','Energy','Length','Angle','AngleError']
-    for i in range(400):
-        Column_Names.append('bin_'+str(i))
-    # 2 dataframes are needed
-    ## dataframe with the data
-    df_data  = pd.DataFrame(columns=Column_Names)
-    ## dataframe with the corresponding measurement uncertainties
-    df_sigma = pd.DataFrame(columns=Column_Names)
+    resample_data = True
     
-    # Some simulations gave error messages This list will contain the problematic parameter combinations
-    ErrorList = []    
-    # List of all successfull data
-    SuccessList = []
+    if resample_data == False:
+        
+        # Preallocate dataframe: 
+        Column_Names = ['Element','Projectile','Energy','Length','Angle','AngleError']
+        for i in range(400):
+            Column_Names.append('bin_'+str(i))
+        # 2 dataframes are needed
+        ## dataframe with the data
+        df_data  = pd.DataFrame(columns=Column_Names)
+        ## dataframe with the corresponding measurement uncertainties
+        df_sigma = pd.DataFrame(columns=Column_Names)
+        
+        # Some simulations gave error messages This list will contain the problematic parameter combinations
+        ErrorList = []    
+        # List of all successfull data
+        SuccessList = []
+        
+        # Definition of the root directory for the rawdata tree
+        os.chdir(path)
+        rootdir = 'PHITS-Data'
+           
+        exp0 = re.compile('det*') #Filter to extract the detector data files. 
+        # First level: Element of converter
+        Elements = os.listdir(RawData+rootdir)
+        for ele in Elements:
+            # Second level: Projectile type
+            Projectiles = os.listdir(RawData+rootdir+'/'+ele)
+            for proj in Projectiles:
+                # Third level: Projectile energy
+                Energy = os.listdir(RawData+rootdir+'/'+ele+'/'+proj)
+                for en in Energy:
+                    ConvLength = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en)
+                    for ll in ConvLength:
+                        # Fourth level: Converter length
+                        Detectors = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll)
+                        if len(Detectors) >= 20:
+                            # Fifth level: Detector angle is identified over the detector's number
+                            FileIndex = getInd(Detectors,exp0) # extracts all positions at which the 'det*' scheme fits
+                            Detectors = [Detectors[i] for i in FileIndex]
+                            for dec in Detectors:              
+                                # extract the detector number
+                                decno = int(dec.split('-')[1].split('.')[0])
+                                AngleValue, AngleError = look_up_angle(detectornumber=int(decno))
+                                # extract neutron yield data
+                                Test = read_phits_file_ringdetector(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll+'/'+dec)
+                                Params1 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                                Params2 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                                for i in range(400):
+                                    Params1['bin_'+str(i)] = Test['neutron'].values[i]
+                                    Params2['bin_'+str(i)] = Test['r.err'].values[i]
+                                # Save to dataframe
+                                df_data.loc[len(df_data.index)] = Params1
+                                df_sigma.loc[len(df_sigma.index)] = Params2
+                                
+                            # List of the data
+                            SuccessList.append((ele, proj, en, ll))
+                        else:
+                            # If the corresponding directory does not contain the necessary number of files, then add to list
+                            ErrorList.append((ele, proj, en, ll))
+        #%% Save data to file
+        df_data.to_csv('neutronyield-data.csv')
+        df_sigma.to_csv('neutronyield-sigma.csv')
+        # save list with successfull data points
+        with open('success_data.txt', 'w') as f:
+            for tuple in SuccessList:
+                f.write('%s %s %s %s\n' % tuple)
+        # save list with problematic data points
+        with open('missing_data.txt', 'w') as f:
+            for tuple in ErrorList:
+                f.write('%s %s %s %s\n' % tuple)
+
+#%% calculate bin mean values 
+
+    if resample_data == True:
+        # number of new sampling points
+        nsp = 100
     
-    # Definition of the root directory for the rawdata tree
-    os.chdir(path)
-    rootdir = 'PHITS-Data'
-       
-    exp0 = re.compile('det*') #Filter to extract the detector data files. 
-    # First level: Element of converter
-    Elements = os.listdir(RawData+rootdir)
-    for ele in Elements:
-        # Second level: Projectile type
-        Projectiles = os.listdir(RawData+rootdir+'/'+ele)
-        for proj in Projectiles:
-            # Third level: Projectile energy
-            Energy = os.listdir(RawData+rootdir+'/'+ele+'/'+proj)
-            for en in Energy:
-                ConvLength = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en)
-                for ll in ConvLength:
-                    # Fourth level: Converter length
-                    Detectors = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll)
-                    if len(Detectors) >= 20:
-                        # Fifth level: Detector angle is identified over the detector's number
-                        FileIndex = getInd(Detectors,exp0) # extracts all positions at which the 'det*' scheme fits
-                        Detectors = [Detectors[i] for i in FileIndex]
-                        for dec in Detectors:              
-                            # extract the detector number
-                            decno = int(dec.split('-')[1].split('.')[0])
-                            AngleValue, AngleError = look_up_angle(detectornumber=int(decno))
-                            # extract neutron yield data
-                            Test = read_phits_file_ringdetector(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll+'/'+dec)
-                            Params1 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
-                            Params2 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
-                            for i in range(400):
-                                Params1['bin_'+str(i)] = Test['neutron'].values[i]
-                                Params2['bin_'+str(i)] = Test['r.err'].values[i]
-                            # Save to dataframe
-                            df_data.loc[len(df_data.index)] = Params1
-                            df_sigma.loc[len(df_sigma.index)] = Params2
+        Column_Names = ['Element','Projectile','Energy','Length','Angle','AngleError']
+        for i in range(nsp):
+            Column_Names.append('bin_'+str(i))
+        Column_Names.append('Emax')
+        # 2 dataframes are needed
+        ## dataframe with the data
+        df_data  = pd.DataFrame(columns=Column_Names)
+        ## dataframe with the corresponding measurement uncertainties
+        df_sigma = pd.DataFrame(columns=Column_Names)
+        
+        # Some simulations gave error messages This list will contain the problematic parameter combinations
+        ErrorList = []    
+        # List of all successfull data
+        SuccessList = []
+        
+        # Definition of the root directory for the rawdata tree
+        os.chdir(path)
+        rootdir = 'PHITS-Data'
+        
+        exp0 = re.compile('det*') #Filter to extract the detector data files. 
+        # First level: Element of converter
+        Elements = os.listdir(RawData+rootdir)
+        for ele in Elements:
+            # Second level: Projectile type
+            Projectiles = os.listdir(RawData+rootdir+'/'+ele)
+            for proj in Projectiles:
+                # Third level: Projectile energy
+                Energy = os.listdir(RawData+rootdir+'/'+ele+'/'+proj)
+                for en in Energy:
+                    ConvLength = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en)
+                    for ll in ConvLength:
+                        # Fourth level: Converter length
+                        Detectors = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll)
+                        if len(Detectors) >= 20:
+                            # Fifth level: Detector angle is identified over the detector's number
+                            FileIndex = getInd(Detectors,exp0) # extracts all positions at which the 'det*' scheme fits
+                            Detectors = [Detectors[i] for i in FileIndex]
+                            for dec in Detectors:              
+                                # extract the detector number
+                                decno = int(dec.split('-')[1].split('.')[0])
+                                AngleValue, AngleError = look_up_angle(detectornumber=int(decno))
+                                # extract neutron yield data
+                                Test = read_phits_file_ringdetector(RawData+rootdir+'/'+ele+'/'+proj+'/'+en+'/'+ll+'/'+dec)
+                                Params1 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                                # Params2 = {'Element':ele, 'Projectile': proj, 'Energy':float(en[0:-3]), 'Length':ll, 'Angle':AngleValue, 'AngleError':AngleError}
+                                
+                                # Identify the last index where still data is nonzero:
+                                inds = Test[Test['neutron'] != 0 ]
+                                # if inds.shape[0] > 4:
+                                #     # Cut parts where the relative error is 100%, larger error is not possible by design
+                                #     # only if enough data exists.
+                                #     inds = inds[inds['r.err'] != 1]
+                                # calculate mean value for the bins.
+                                inds['e-mean'] = (inds['e-lower'] + inds['e-upper'])/2
+                                
+                                # Redo binning to deal with zero values:
+                                # maximum bin energy 
+                                e_max = np.max(inds['e-upper'])
+                                # normalze to max energy.
+                                x = inds['e-mean']/e_max
+                                y = inds['neutron']
+                                
+                                # add Emax value
+                                Params1['Emax'] = e_max
+                                # Params2['Emax'] = e_max
+                                
+                                # new sampling points
+                                x_new = np.linspace(np.min(x),np.max(x),nsp)
+                                
+                                # Idea: interpolate the spectrum:
+                                if x.shape[0] >= 4:
+                                    new_y = interp1d(x, y, kind='cubic')
+                                    y_new = new_y(x_new)
+                                elif x.shape[0] <= 4:
+                                    y_new = np.zeros(x_new.shape)
+
+                                
+                                
+                                
+                                for i in range(nsp):
+                                    Params1['bin_'+str(i)] = y_new[i]
+                                    # Params2['bin_'+str(i)] = Test['r.err'].values[i]
+                                # Save to dataframe
+                                df_data.loc[len(df_data.index)] = Params1
+                                # df_sigma.loc[len(df_sigma.index)] = Params2
+                                
+                            # List of the data
+                            SuccessList.append((ele, proj, en, ll))
+                        else:
+                            # If the corresponding directory does not contain the necessary number of files, then add to list
+                            ErrorList.append((ele, proj, en, ll))
                             
-                        # List of the data
-                        SuccessList.append((ele, proj, en, ll))
-                    else:
-                        # If the corresponding directory does not contain the necessary number of files, then add to list
-                        ErrorList.append((ele, proj, en, ll))
-    #%% Save data to file
-    df_data.to_csv('neutronyield-data.csv')
-    df_sigma.to_csv('neutronyield-sigma.csv')
-    # save list with successfull data points
-    with open('success_data.txt', 'w') as f:
-        for tuple in SuccessList:
-            f.write('%s %s %s %s\n' % tuple)
-    # save list with problematic data points
-    with open('missing_data.txt', 'w') as f:
-        for tuple in ErrorList:
-            f.write('%s %s %s %s\n' % tuple)
+        df_data.to_csv('neutronyield-data-resampled.csv')
+        # df_sigma.to_csv('neutronyield-sigma.csv')
+        # save list with successfull data points
+        with open('success_data.txt', 'w') as f:
+            for tuple in SuccessList:
+                f.write('%s %s %s %s\n' % tuple)
+        # save list with problematic data points
+        with open('missing_data.txt', 'w') as f:
+            for tuple in ErrorList:
+                f.write('%s %s %s %s\n' % tuple)
 
 
+    
 
-
-
-
-
-
+    
     
