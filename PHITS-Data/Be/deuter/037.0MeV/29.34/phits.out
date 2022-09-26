@@ -10,7 +10,7 @@
           |                                                         |
           |                                                         |
           |       Particle and Heavy Ion Transport code System      |
-          |                      Version =  3.260                   |
+          |                      Version =  3.280                   |
           |                       developed by                      |
           |                                                         |
           |  Tatsuhiko SATO, Yosuke IWAMOTO, Shintaro HASHIMOTO,    |
@@ -26,7 +26,7 @@
           |                                                         |
           |                     Koji NIITA (RIST)                   |
           |                                                         |
-          |                 Last Revised  2021-09-01                |
+          |                 Last Revised  2022-05-09                |
           |_________________________________________________________|
 
       _________________________ [ Job Title ] _______________________ 
@@ -35,8 +35,8 @@
      |  Different Projectile and Target combinations.                |
      |_______________________________________________________________|
 
-                        Starting Date = 2022-08-16
-                        Starting Time = 19h 31m 22
+                        Starting Date = 2022-09-15
+                        Starting Time = 21h 56m 53
 
 >>> Input Echo >>>=============================================================
 
@@ -75,8 +75,9 @@ Different Projectile and Target combinations.
  ierrout  =           1     # (D=0) Error line output 0: off, 1: on
  imevperu =           1     # (D=0) 0:[MeV] or 1:[MeV/n] is unit of tally output
  iprofr   =           0     # [EGS](D=1) Doppler broadening, 0=>Ignore 1=>Consider
- kmout    =           1     # (D=0) 1: MAT and DATA echo from MCNP part
+ kmout    =           1     # (D=0) 1: Output library information in detail
  jmout    =           1     # (D=0) Den.echo, 0:input, 1:number, 2:weight
+ rseed    =  5.4601292060000000E+009    # (D=0.0) 0:original, /=0:this value
  file(1)  = C:\Users\schmitz\phits # (D=PhitsPath) PHITS install folder name
  file(6)  = phits.out       # (D=phits.out) general output file name
 
@@ -2400,7 +2401,7 @@ MAT[ 1 ]
 *                percent =     0.00 %
 
 <<< Report of material memory for high energy>>>
-*   high energy material =      117
+*   high energy material =      138
 *     total memory: mdas = 80000000
 *                percent =     0.00 %
 
@@ -2415,7 +2416,7 @@ MAT[ 1 ]
 *                percent =     0.01 %
 
 <<< Report of temporary tally memory >>>
-* temporary tally memory =   147796
+* temporary tally memory =   147817
 *     total memory: mdas = 80000000
 *                percent =     0.18 %
 
@@ -2425,7 +2426,7 @@ MAT[ 1 ]
 *                percent =     0.02 %
 
 <<< Report of total memory >>>
-*      used total memory =   152797
+*      used total memory =   152818
 *     total memory: mdas = 80000000
 *                percent =     0.19 %
 *                ---------------------
@@ -2461,13 +2462,59 @@ MAT[ 1 ]
 
 *** total length =     2779573
 
- any neutrons with energy greater than emax = 2.00000E+01
- from the source or from a collision will be resampled.
-
- neutron cross sections outside the range
- from 1.0000E-02 to 2.0000E+01 MeV are expunged.
-
 *** decimal words of dynamically allocated storage
      cross sections     5559146
      total              5559146     =    22236584 bytes
      available (mdas) 160000000
+
+*** Summary of maximum library energy for each nuclide
+   matID iZ  iA    dmax projectile
+       1  4   9     0.0 proton
+       1  4   9    20.0 neutron
+       1  4   9     1.0 deuteron
+       1  4   9     1.0 alpha
+
+-------------------------------------------------------------------------------
+bat[       1] ncas =      500000000.
+ bitrseed = 0100000111110100010101110010111101011011011000000000000000000000
+          cpu time =   1 h. 15 m.  5.30 s.
+
+-------------------------------------------------------------------------------
+bat[       2] ncas =     1000000000.
+ bitrseed = 1011101111111101000111101101010011111001010110111001011111010111
+          cpu time =   1 h. 15 m. 36.69 s.
+
+-------------------------------------------------------------------------------
+bat[       3] ncas =     1500000000.
+ bitrseed = 1111100110111101100011010100110001111110100101101011111100101100
+          cpu time =   1 h. 14 m. 33.01 s.
+
+-------------------------------------------------------------------------------
+bat[       4] ncas =     2000000000.
+ bitrseed = 1000110011010011011111111000000000010010000001001111010101100001
+          cpu time =   1 h. 14 m. 43.99 s.
+
+-------------------------------------------------------------------------------
+bat[       5] ncas =     2500000000.
+ bitrseed = 1100010100001101110010010010000011111101001011111001100010010001
+          cpu time =   1 h. 14 m. 44.31 s.
+
+-------------------------------------------------------------------------------
+bat[       6] ncas =     3000000000.
+ bitrseed = 1111000101100111100010001000100010111010011100001011101001001011
+          cpu time =   1 h. 13 m. 54.06 s.
+
+-------------------------------------------------------------------------------
+bat[       7] ncas =     3500000000.
+ bitrseed = 1000011000101010101000100111001111100011110111100010100010010001
+          cpu time =   1 h. 13 m. 40.23 s.
+
+-------------------------------------------------------------------------------
+bat[       8] ncas =     4000000000.
+ bitrseed = 1010101001000101001011011011100001011010010101011010000000000100
+          cpu time =   1 h. 13 m. 59.14 s.
+
+-------------------------------------------------------------------------------
+bat[       9] ncas =     4500000000.
+ bitrseed = 1100001110010001001101100110001001100000000101110011111010100001
+          cpu time =   1 h. 13 m. 59.17 s.
