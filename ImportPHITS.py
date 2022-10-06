@@ -277,7 +277,7 @@ def look_up_angle(detectornumber):
 
 #%%
 if __name__ == "__main__":
-    resample_data = True
+    resample_data = False
     
     if resample_data == False:
         
@@ -309,7 +309,7 @@ if __name__ == "__main__":
             for proj in Projectiles:
                 # Third level: Projectile energy
                 Energy = os.listdir(RawData+rootdir+'/'+ele+'/'+proj)
-                for en in Energy:
+                for en in tqdm.tqdm(Energy):
                     ConvLength = os.listdir(RawData+rootdir+'/'+ele+'/'+proj+'/'+en)
                     for ll in ConvLength:
                         # Fourth level: Converter length
