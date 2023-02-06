@@ -1,1 +1,1 @@
-call eachrun.bat deuter 035.0MeV Li 43.67
+call eachrun.bat 16o 005.0MeV Be 0.01
