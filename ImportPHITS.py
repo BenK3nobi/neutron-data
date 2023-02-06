@@ -278,6 +278,9 @@ def look_up_angle(detectornumber):
 #%%
 if __name__ == "__main__":
     resample_data = False
+    bootsbool = True
+    
+    
     
     if resample_data == False:
         
@@ -350,6 +353,133 @@ if __name__ == "__main__":
             for tuple in ErrorList:
                 f.write('%s %s %s %s\n' % tuple)
 
+#%% Resampling for bootstrap if the original is already done, this saves time!
+# This methods creates the full sigma displacement of the curves.
+
+if bootsbool == True:
+    df_data = pd.read_csv('neutronyield-data.csv')
+    df_sigma = pd.read_csv('neutronyield-sigma.csv')
+    
+    # import the energy bin values:
+    emeanvalue = pd.read_csv('emean.csv')
+    # number of samples for resampling:
+    nsp = 100
+    
+    Column_Names = ['Element','Projectile','Energy','Length','Angle','AngleError']
+    for i in range(nsp):
+        Column_Names.append('bin_'+str(i))
+    #Column_Names.append('Emax')
+    
+    # step 1: variaton to sigma boundaries:
+    sigmas = [-5,-3,-1,1,3,5]
+    for sig in tqdm.tqdm(sigmas):
+        df_datai = df_data.copy()
+        df_datai.iloc[:,7:] = df_data.iloc[:,7:]+sig*df_sigma.iloc[:,7:]*df_data.iloc[:,7:]
+        # save files to disk
+        df_datai.to_csv('bootstrap/neutronyield-data-sigma_'+str(sig)+'.csv')
+        
+        
+        # resample the ith iteration !
+        #Colu = Column_Names[Column_Names!='Emax']
+        df_resamp = df_data[Column_Names]
+        df_resamp['Emax'] = 0 # add Emax!
+        
+        for i in range(df_resamp.shape[0]):
+            data = np.array(df_datai.iloc[i,7:])
+            inds = data!=0
+            # check whether data exists.
+            if np.sum(inds) > 0:
+                # maximum bin energy 
+                e_max = np.max(emeanvalue[inds]).values[1]
+                # normalze to max energy.
+                x = (emeanvalue['e-mean'][inds]/e_max).values
+                y = data[inds]
+                                            
+                # add Emax value
+                df_resamp.loc[i,'Emax'] = e_max
+                # Params2['Emax'] = e_max
+                                                
+                # Resampling!
+                # new sampling points        
+                x_new = np.linspace(np.min(x), np.max(x), nsp)
+                                
+                # Idea: interpolate the spectrum:
+                if x.shape[0] > 4:
+                    new_y = interp1d(x, y, kind='cubic')
+                    y_new = new_y(x_new)
+                elif x.shape[0] <= 4:
+                    y_new = np.zeros(x_new.shape)
+                for i in range(nsp):
+                    df_resamp.loc[i,'bin_'+str(i)] = y_new[i]
+            else: 
+                df_resamp.iloc[i,7:] = 0
+        
+        df_resamp.to_csv('bootstrap/neutronyield-data-resampled-sigma_'+str(sig)+'.csv')
+        
+#%% Resampling for bootstrap if the original is already done, this saves time!
+# This methods creates randomized curve generations.
+
+if bootsbool == True:
+    df_data = pd.read_csv('neutronyield-data.csv')
+    df_sigma = pd.read_csv('neutronyield-sigma.csv')
+    
+    # import the energy bin values:
+    emeanvalue = pd.read_csv('emean.csv')
+    # number of samples for resampling:
+    nsp = 100
+    
+    Column_Names = ['Element','Projectile','Energy','Length','Angle','AngleError']
+    for i in range(nsp):
+        Column_Names.append('bin_'+str(i))
+    #Column_Names.append('Emax')
+    
+    # step 1: calc randomized scalings
+    n=9
+    out = np.random.normal(0,1,size=(54768,400,n))
+    for ni in tqdm.tqdm(range(n)):
+        df_datai = df_data.copy()
+        df_datai.iloc[:,7:] = df_data.iloc[:,7:]+out[:,:,ni]*df_sigma.iloc[:,7:]*df_data.iloc[:,7:]
+        # save files to disk
+        df_datai.to_csv('bootstrap/neutronyield-data-randomises-'+str(ni)+'.csv')
+        
+        
+        # resample the ith iteration !
+        #Colu = Column_Names[Column_Names!='Emax']
+        df_resamp = df_data[Column_Names]
+        df_resamp['Emax'] = 0 # add Emax!
+        
+        for i in range(df_resamp.shape[0]):
+            data = np.array(df_datai.iloc[i,7:])
+            inds = data!=0
+            # check whether data exists.
+            if np.sum(inds) > 0:
+                # maximum bin energy 
+                e_max = np.max(emeanvalue[inds]).values[1]
+                # normalze to max energy.
+                x = (emeanvalue['e-mean'][inds]/e_max).values
+                y = data[inds]
+                                            
+                # add Emax value
+                df_resamp.loc[i,'Emax'] = e_max
+                # Params2['Emax'] = e_max
+                                                
+                # Resampling!
+                # new sampling points        
+                x_new = np.linspace(np.min(x), np.max(x), nsp)
+                                
+                # Idea: interpolate the spectrum:
+                if x.shape[0] > 4:
+                    new_y = interp1d(x, y, kind='cubic')
+                    y_new = new_y(x_new)
+                elif x.shape[0] <= 4:
+                    y_new = np.zeros(x_new.shape)
+                for i in range(nsp):
+                    df_resamp.loc[i,'bin_'+str(i)] = y_new[i]
+            else: 
+                df_resamp.iloc[i,7:] = 0
+        
+        df_resamp.to_csv('bootstrap/neutronyield-data-resampled-randomises-'+str(ni)+'.csv')
+        
 #%% calculate bin mean values 
 
     if resample_data == True:
@@ -422,6 +552,8 @@ if __name__ == "__main__":
                                 Params1['Emax'] = e_max
                                 # Params2['Emax'] = e_max
                                 
+                                
+                                # Resampling!
                                 # new sampling points
                                 x_new = np.linspace(np.min(x),np.max(x),nsp)
                                 
@@ -431,9 +563,6 @@ if __name__ == "__main__":
                                     y_new = new_y(x_new)
                                 elif x.shape[0] <= 4:
                                     y_new = np.zeros(x_new.shape)
-
-                                
-                                
                                 
                                 for i in range(nsp):
                                     Params1['bin_'+str(i)] = y_new[i]
@@ -447,20 +576,21 @@ if __name__ == "__main__":
                         else:
                             # If the corresponding directory does not contain the necessary number of files, then add to list
                             ErrorList.append((ele, proj, en, ll))
-                            
-        df_data.to_csv('neutronyield-data-resampled.csv')
-        # df_sigma.to_csv('neutronyield-sigma.csv')
-        # save list with successfull data points
-        with open('success_data.txt', 'w') as f:
-            for tuple in SuccessList:
-                f.write('%s %s %s %s\n' % tuple)
-        # save list with problematic data points
-        with open('missing_data.txt', 'w') as f:
-            for tuple in ErrorList:
-                f.write('%s %s %s %s\n' % tuple)
-
-
-    
-
+        
+        else:                     
+            df_data.to_csv('neutronyield-data-resampled.csv')
+            # df_sigma.to_csv('neutronyield-sigma.csv')
+            # save list with successfull data points
+            with open('success_data.txt', 'w') as f:
+                for tuple in SuccessList:
+                    f.write('%s %s %s %s\n' % tuple)
+            # save list with problematic data points
+            with open('missing_data.txt', 'w') as f:
+                for tuple in ErrorList:
+                    f.write('%s %s %s %s\n' % tuple)
     
     
+        
+    
+        
+        
