@@ -349,12 +349,12 @@ if __name__ == "__main__":
     import itertools
 
     # Energies to be tested: 
-    Energylist = np.arange(3,99,2) # in MeV
+    Energylist = np.arange(1,26) # in MeV
     
     # projectile: proton or deuteron
-    projectile = ['deuter']#, 'proton']
+    projectile = ['16o']#['deuter']#, 'proton']
     # converter elements
-    converter = ['Li','LiF','Be','Va','Ta']
+    converter = ['Li','Be']#,'LiF','Be','Va','Ta']
 
     SumOfParameters = list(itertools.product(projectile,converter, Energylist))
 
@@ -378,13 +378,14 @@ if __name__ == "__main__":
     # Case 1: Length adjusted according to the Stopping Power relation for individual energies:
     for i, tupel in enumerate(SumOfParameters): 
         tempReaction = tupel[0]+tupel[1]
-        Thickness = np.floor(float(Range[tempReaction](tupel[2])*1.1)*100)/100
+        Thickness = max(np.floor(float(Range[tempReaction](tupel[2])*1.1)*100)/100, 0.01)
         SumOfParameters[i] = SumOfParameters[i]+(Thickness,) # in mm
         
     # Case 2: Length constant and defined by a maximum value 
     # empty result list
     results = []
     MaximalEnergies = [10,20,30,40,50,60,70,80,95]
+    MaximalEnergies = Energylist[np.arange(int(len(Energylist)/4))*4]
     # Calculate the length / thickness for each converter with MaximalEnergies values
     for p in projectile:
         for c in converter:
@@ -422,7 +423,7 @@ if __name__ == "__main__":
             label = label+1
             
     #%% Write errorlist
-    if True:
+    if False:
         label = 0
         for x in ErrorList:
             myBat = open(r'./autorun-dir/'+str(label)+'.bat','w+')
@@ -431,7 +432,7 @@ if __name__ == "__main__":
             label = label+1
     #%%
     # Create all energy files needed
-    ListOfEnergies = list(Energylist)+MaximalEnergies
+    ListOfEnergies = Energylist#+MaximalEnergies
     for en in ListOfEnergies:
         myBat = open(r'./energy/'+str(float(en)).zfill(5)+'MeV.inp','w+')
         myBat.write('e0 = '+str(en))
