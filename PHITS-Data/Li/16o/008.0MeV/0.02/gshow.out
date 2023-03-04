@@ -34,7 +34,7 @@
 'no. =  1,    x =    0.0000E+00'
 msuc: {\huge [t-gshow] in xyz mesh}
 msdr: {\it plotted by \ANGEL \version}
-msdl: {\it calculated by \PHITS  3.28}
+msdl: {\it calculated by \PHITS  3.26}
 
 x: z [cm]
 y: y [cm]
@@ -16105,7 +16105,7 @@ clip:
  -2.491078E+01 -2.110184E+00
  -2.491012E+01 -2.117964E+00
 
-w:112/ x(   0.6869287E-01) y(  -0.7851631E+00) ix(2) iy(2) s(   0.7000E+00)
+w:112/ x(   0.1197605E+00) y(  -0.1331737E+01) ix(2) iy(2) s(   0.7000E+00)
 
 hb:   line clip t   cb(lightgray)
 frame:
@@ -16146,7 +16146,7 @@ clip:
   2.432775E-02 -2.780674E-01
   1.165118E-01 -1.331737E+00
 
-w:111/ x(   0.9352389E-01) y(  -0.3490359E+00) ix(2) iy(2) s(   0.7000E+00)
+w:111/ x(   0.1197605E+00) y(  -0.4245509E+00) ix(2) iy(2) s(   0.7000E+00)
 
 hb:   line clip t   cb(lightgray)
 frame:

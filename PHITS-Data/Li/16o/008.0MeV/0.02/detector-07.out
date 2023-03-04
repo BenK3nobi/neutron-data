@@ -514,7 +514,7 @@ h: n            x            y(neutron ),hh0l   n
 'no. =    1   reg = 106 - 206'
 msuc: {\huge [t-cross] in region mesh}
 msdr: {\it plotted by \ANGEL \version}
-msdl: {\it calculated by \PHITS  3.28}
+msdl: {\it calculated by \PHITS  3.26}
 wt: s(0.7)
 \vspace{-3}
   region surface crossing

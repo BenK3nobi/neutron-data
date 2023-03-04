@@ -10,7 +10,7 @@
           |                                                         |
           |                                                         |
           |       Particle and Heavy Ion Transport code System      |
-          |                      Version =  3.280                   |
+          |                      Version =  3.260                   |
           |                       developed by                      |
           |                                                         |
           |  Tatsuhiko SATO, Yosuke IWAMOTO, Shintaro HASHIMOTO,    |
@@ -26,7 +26,7 @@
           |                                                         |
           |                     Koji NIITA (RIST)                   |
           |                                                         |
-          |                 Last Revised  2022-05-09                |
+          |                 Last Revised  2021-09-01                |
           |_________________________________________________________|
 
       _________________________ [ Job Title ] _______________________ 
@@ -35,8 +35,8 @@
      |  Different Projectile and Target combinations.                |
      |_______________________________________________________________|
 
-                        Starting Date = 2023-01-11
-                        Starting Time = 13h 02m 26
+                        Starting Date = 2023-02-06
+                        Starting Time = 15h 38m 57
 
 >>> Input Echo >>>=============================================================
 
@@ -75,7 +75,7 @@ Different Projectile and Target combinations.
  ierrout  =           1     # (D=0) Error line output 0: off, 1: on
  imevperu =           1     # (D=0) 0:[MeV] or 1:[MeV/n] is unit of tally output
  iprofr   =           0     # [EGS](D=1) Doppler broadening, 0=>Ignore 1=>Consider
- kmout    =           1     # (D=0) 1: Output library information in detail
+ kmout    =           1     # (D=0) 1: MAT and DATA echo from MCNP part
  jmout    =           1     # (D=0) Den.echo, 0:input, 1:number, 2:weight
  rseed    =  5.4601292060000000E+009    # (D=0.0) 0:original, /=0:this value
  file(1)  = C:\Users\schmitz\phits # (D=PhitsPath) PHITS install folder name
@@ -2401,7 +2401,7 @@ MAT[ 1 ]
 *                percent =     0.00 %
 
 <<< Report of material memory for high energy>>>
-*   high energy material =      176
+*   high energy material =      149
 *     total memory: mdas = 80000000
 *                percent =     0.00 %
 
@@ -2416,7 +2416,7 @@ MAT[ 1 ]
 *                percent =     0.01 %
 
 <<< Report of temporary tally memory >>>
-* temporary tally memory =   148098
+* temporary tally memory =   148071
 *     total memory: mdas = 80000000
 *                percent =     0.19 %
 
@@ -2426,7 +2426,7 @@ MAT[ 1 ]
 *                percent =     0.02 %
 
 <<< Report of total memory >>>
-*      used total memory =   153099
+*      used total memory =   153072
 *     total memory: mdas = 80000000
 *                percent =     0.19 %
 *                ---------------------
@@ -2469,26 +2469,21 @@ MAT[ 1 ]
 
 *** total length =     4286743
 
+ any neutrons with energy greater than emax = 2.00000E+01
+ from the source or from a collision will be resampled.
+
+ neutron cross sections outside the range
+ from 1.0000E-02 to 2.0000E+01 MeV are expunged.
+
 *** decimal words of dynamically allocated storage
      cross sections     8573486
      total              8573486     =    34293944 bytes
      available (mdas) 160000000
 
-*** Summary of maximum library energy for each nuclide
-   matID iZ  iA    dmax projectile
-       1  3   6     0.0 proton
-       1  3   6    20.0 neutron
-       1  3   6     1.0 deuteron
-       1  3   6     1.0 alpha
-       1  3   7     0.0 proton
-       1  3   7    20.0 neutron
-       1  3   7     1.0 deuteron
-       1  3   7     1.0 alpha
-
 -------------------------------------------------------------------------------
 bat[       1] ncas =      500000000.
  bitrseed = 0100000111110100010101110010111101011011011000000000000000000000
-          cpu time =  49 m. 27.18 s.
+          cpu time =   3 h. 42 m. 23.45 s.
 
 ===============================================================================
 
@@ -2512,7 +2507,7 @@ bat[       1] ncas =      500000000.
        12      500000000.   : termination by escape or leakage
        13              0.   : reaction : (n,x) type           
        14              0.   : reaction : (n,n'x) type         
-       15          48725.   : sequential transport for tally  
+       15          48723.   : sequential transport for tally  
 
 -------------------------------------------------------------------------------
  List of transport particles
@@ -2535,7 +2530,7 @@ bat[       1] ncas =      500000000.
      for dedx  =        1 / mdbatima =      500
 
 -------------------------------------------------------------------------------
- Geometry error summary
+ CG error summary
 -------------------------------------------------------------------------------
  Number of lost particles     =     0 / nlost =       10
  Number of geometry recovering =     0
@@ -2548,22 +2543,22 @@ bat[       1] ncas =      500000000.
    bitrseed = 1011101111111101000111101101010011111001010110111001011111010111
 
 -------------------------------------------------------------------------------
- job termination date : 2023/01/12
-                 time :   13:53:44
+ job termination date : 2023/02/06
+                 time :   19:23:06
 
 -------------------------------------------------------------------------------
     CPU time and number of event called in PHITS
 -------------------------------------------------------------------------------
 
                              sec
-total cpu time =         3077.82
+total cpu time =        13449.04
 
 
                            count
-      analysis =    12499435136.  : data processing
+      analysis =    12499435134.  : data processing
          nevap =              0.  : evaporation
         dexgam =              0.  : de-excitation
-         nreac =          48695.  : atomic and nuclear reactions
+         nreac =          48693.  : atomic and nuclear reactions
          dklos =              0.  : particle decay
          hydro =              0.  : nucleon-nucleon scattering
         n-data =              0.  : neutron data library
@@ -2575,13 +2570,12 @@ total cpu time =         3077.82
       e-tsmode =              0.  : electron track structure mode
     ion-tsmode =              0.  : ion track structure mode
      photonucl =              0.  : photo-nuclear reaction
- photonucl lib =              0.  : photo-nuclear reaction with library
        mu-reac =              0.  : muon-induced nuclear reaction
        mu-brem =              0.  : muon-induced bremsstrahlung
        mu-pprd =              0.  : muon-induced pair production
         mu-cap =              0.  : muon capture in nucleus
          elast =              0.  : elastic scattering
-         ncasc =        4918195.  : nuclear reaction model
+         ncasc =        1022553.  : nuclear reaction model
 
        bertini =              0.  : Bertini model
         isobar =              0.  : isobar model
