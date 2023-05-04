@@ -38,7 +38,7 @@ The raw data files list the minimum and maximum bin energy, the count rate of ne
 
 The data is ordered in different folders, which all belond to the simulations ecosystem. 
 * `./PHITS-Data/X/Y/ZZZ.ZMeV/l.ll/*.out`: The PHITS-Data tree is separated into:
- * X: Element of the converter.
+    * X: Element of the converter.
  * Y: Element of the projectile.
  * Z: Energy of the projectile in ZZZ.Z MeV
  * l: Converter length in ll.l mm.
