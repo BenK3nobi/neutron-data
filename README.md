@@ -39,19 +39,19 @@ The raw data files list the minimum and maximum bin energy, the count rate of ne
 The data is ordered in different folders, which all belond to the simulations ecosystem. 
 * `./PHITS-Data/X/Y/ZZZ.ZMeV/l.ll/*.out`: The PHITS-Data tree is separated into:
     * X: Element of the converter.
- * Y: Element of the projectile.
- * Z: Energy of the projectile in ZZZ.Z MeV
- * l: Converter length in ll.l mm.
+    * Y: Element of the projectile.
+    * Z: Energy of the projectile in ZZZ.Z MeV
+    * l: Converter length in ll.l mm.
 * `./PHITS-Input/OS/`: Contains the full simulation script adjusted for two different operating systems. Due to the structure of the cluster used, some hacks to ease parallelization of all simulations had to be made. The Windows subdirectory is therefore the better maintained part. Due to the internal structure of PHITS and its subsequent parallelization, several subfolders have to be created and used. 
- * `energy/`: The kinetic energy of the projectile.
- * `particle/`: The type of the projectile. 
- * `geometry/`: The element of the geometry.
- * `converter/`: The length of a cylindrical neutron converter.
+    * `energy/`: The kinetic energy of the projectile.
+    * `particle/`: The type of the projectile. 
+    * `geometry/`: The element of the geometry.
+    * `converter/`: The length of a cylindrical neutron converter.
 * `./Prepare PHITS Calc/`: Contains a python script to calculate all needed auxiliary files, mirroring the structure from above.
 * `./bootstrap/`: Contains fully resampled spectra with a variation of the data following the statistical uncertainty of the data. These are needed to evaluate the resulting uncertainties on the calculated models.
 * `./`: In the root directory the resulting data files, combining all datasets and scripts for the evaluation of the data are included.
- * `ImportPHITS.py`:
- * `h`: 
+    * `ImportPHITS.py`:
+    * `h`: 
 
 ## 4. Known Problems <a name="bugs"></a>
 The PHITS code does run into infinity loops for several parameter combinations. The exact reason is not known. 
