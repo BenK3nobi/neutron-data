@@ -48,10 +48,26 @@ The data is ordered in different folders, which all belond to the simulations ec
     * `geometry/`: The element of the geometry.
     * `converter/`: The length of a cylindrical neutron converter.
 * `./Prepare PHITS Calc/`: Contains a python script to calculate all needed auxiliary files, mirroring the structure from above.
-* `./bootstrap/`: Contains fully resampled spectra with a variation of the data following the statistical uncertainty of the data. These are needed to evaluate the resulting uncertainties on the calculated models.
+* `./bootstrap/`: Contains fully resampled spectra with a variation of the data following the statistical uncertainty of the data. These are needed to evaluate the resulting uncertainties on the calculated models. The files given here are following a dedicated scheme:
+    * `*-sigma-Z`: If the name has a sigma inside its data variation is the same for each data point, its value has been modified by Z*standard deviation. The sign is relevant, the spectra then resemble lower and upper bounds of the uncertainty around the raw data.
+    * `*-randomized-N`: If the file is indicated as randomized, then N indicates a simple counting value. The data is varied following a resampling of the data with a gaussian distribution. The gaussian's mean is the raw data value and the sigma is the standard eviation of the raw data. Resampling randomized from this function generates the randomized data.
 * `./`: In the root directory the resulting data files, combining all datasets and scripts for the evaluation of the data are included.
-    * `ImportPHITS.py`:
-    * `h`: 
+    * `ImportPHITS.py`: The main postprocessing script. It can read the PHITS files in question and reads in everyting, sorts it into combined dataframes and exports to the corresponding csv files. It was created using spyder and has several cells, which calculate different parts of the needed data. The goal of each cell is listed in the corresponding comment.
+    * `evaluate_sampling.py`: Script that allows for the comparison of the raw data spectra with resampled spectra. 
+    * `extractVerificationData.py`: Script that writes out the raw data spectra data points of given data sets into a `validcurves.pkl`.
+    * `success_data.txt`: A file that lists all parameter combinations for which calculation was started and successfully done. 
+    * `missing_data.txt`:A  file that lists all parameter combinations for which calculation was started but not successfully done. Problems arose in the Monte Carlo code and some could be retraced to missing cross section in the used data library.
+    * Some csv data files: 
+        * `ExampleData.csv`: Extracted sample data for testing.
+        * `emean.csv`: Mean value of the raw data's energy binning. Saved to reduce time during postprocessing.
+        * `neutronyield-data.csv`: Combined results for the spectra data of all raw data files in a table structure as defined in the table below.
+        * `neutronyield-sigma.csv`: Combined results for the uncertainties of all raw data files in a table structure as defined in the table below.
+        * `neutronyield-data-resampled.csv`: Combined results for the resampled spectra data. Resampled using cubic spline interpolation and linear sampling applied. This was created to mitigate problems from the large sampling space in the high energy part of the spectra. The raw data was sampled logarithmically by the Monte Carlo code. 
+
+| Parameters | Data Spectrum |
+| ---         | ---           |
+| The meta data and parameters of the simulations | Spectral data extracted from the simulations |
+| 7 Parameters: Index, Element, Projectile, Energy, Length, Angle, AngleError | 400 datapoints for `neutronyield-data.csv` and `neutronyield-sigma.csv`, 300 datapoints for `neutronyield-data-resampled.csv`| 
 
 ## 4. Known Problems <a name="bugs"></a>
 The PHITS code does run into infinity loops for several parameter combinations. The exact reason is not known. 
